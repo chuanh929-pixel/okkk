@@ -1,0 +1,24 @@
+ASX Ziga + Pikafish iOS build kit
+Generated: 2026-12-26
+
+WRITTEN
+- GitHub Actions macOS workflow for ARM64 iOS framework build.
+- Native Objective-C++ bridge hosting upstream Pikafish UCI loop on a worker thread.
+- Cocos2d-JS reflection adapter for start/send/poll/stop and UCI bestmove/MultiPV parsing.
+- Framework builder using the official Pikafish Makefile, NNUE network, and iOS SDK.
+- IPA packager to embed framework, add LC_LOAD_DYLIB, inject JS, and produce unsigned IPA.
+- Original uploaded IPA copied into input/Ziga.ipa.
+
+CHECKED IN THIS WORKSPACE
+- Original IPA archive exists and contains Payload/Ziga.app/Ziga and src/game.js.
+- Executable is Mach-O arm64.
+- LC_ENCRYPTION_INFO_64 cryptid is 0.
+- Existing app RPATH includes @executable_path/Frameworks and @loader_path/Frameworks.
+- Existing overlay and JS parser files were preserved in the kit.
+
+NOT RUN / UNVERIFIED
+- GitHub Actions macOS workflow.
+- iOS SDK compile/link of PikafishBridge.framework.
+- insert_dylib operation on the actual executable.
+- Device launch, UCI handshake, NNUE loading, FEN mapping against a live match.
+- Final signing/install.
